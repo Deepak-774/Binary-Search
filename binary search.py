@@ -10,24 +10,28 @@ def binary_search(arr, target):
         int: Index of target if found, -1 otherwise
     """
     left, right = 0, len(arr) - 1
+    comparisons = 0
     
     while left <= right:
-        mid = (left + right) // 2
+        mid = left + (right - left) // 2  # Alternative mid calculation
         mid_val = arr[mid]
+        comparisons += 1
         
         if mid_val == target:
+            print(f"Found in {comparisons} comparisons")
             return mid
         elif mid_val < target:
             left = mid + 1
         else:
             right = mid - 1
     
+    print(f"Not found after {comparisons} comparisons")
     return -1
 
 def main():
-    # Example usage
-    sorted_array = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19]
-    target = 7
+    # Example usage with different test data
+    sorted_array = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
+    target = 8
     
     result = binary_search(sorted_array, target)
     
